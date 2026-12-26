@@ -13,7 +13,7 @@ ZOO = Path(__file__).parent / "zoo"
 
 def load():
     creatures = []
-    for f in sorted(ZOO.glob("*.txt")):
+    for f in sorted(ZOO.glob("*.txt"), key=lambda f: int(f.name.split("-")[0])):
         name, _, art = f.read_text(encoding="utf-8").partition("\n")
         creatures.append((name.strip(), art.rstrip()))
     return creatures
